@@ -38,55 +38,14 @@
 
 
 
-<script src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons.js">
-
-import {
-  IonPage,
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonInput,
-  IonButton,
-  IonItem,
-  IonList,
-  IonLabel,
-  IonBackButton,
-  IonButtons
-} from '@ionic/vue'
-
-export default {
-  name: "TarefasPage",
-  components: {
-    IonPage,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonInput,
-    IonButton,
-    IonItem,
-    IonList,
-    IonLabel,
-    IonBackButton,
-    IonButtons
-  },
-  data() {
-    return {
-      novaTarefa: "",
-      tarefas: []
-    }
-  },
-  methods: {
-    adicionarTarefa() {
-      if (this.novaTarefa.trim() !== "") {
-        this.tarefas.push(this.novaTarefa)
-        this.novaTarefa = ""
-      }
-    },
-    removerTarefa(index) {
-      this.tarefas.splice(index, 1)
-    }
-  }
+<script setup lang='ts'>
+import { useTarefas } from '../composables/useTarefas'
+import CardTarefa from '../components/CardTarefa.vue'
+const { tarefas, busca, filtroAtivo, filtradas,
+  totalPendentes, adicionar, remover, concluir } = useTarefas()
+const novaTarefa = ref('')
+function adicionarNova() {
+  adicionar(novaTarefa.value)
+  novaTarefa.value = ''
 }
 </script>

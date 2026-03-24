@@ -45,3 +45,10 @@ export function useTarefas() {
     concluir,
   };
 }
+
+watch(totalPendentes, (valor) => {
+  if (valor === 0 && tarefas.value.length > 0) {
+    // Exibir IonAlert, IonToast ou alert() simples
+    alert("🎉 Parabéns! Todas as tarefas foram concluídas!");
+  }
+});
