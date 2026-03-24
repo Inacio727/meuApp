@@ -6,7 +6,7 @@
       Organize suas tarefas de forma simples e rápida.
       Adicione, acompanhe e conclua suas atividades do dia.
     </p>
-    <router-link to="/tarefas">
+    <router-link to="/Tarefas">
       <ion-button>Ir para tarefas</ion-button>
     </router-link>
   </div>
